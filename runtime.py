@@ -50,6 +50,9 @@ def server_command(model_dir, key):
         '--cache-type-k', 'q8_0', '--cache-type-v', 'q8_0',
         '--override-tensor', r'^per_layer_token_embd\.weight$=CPU',
         '--batch-size', '512', '--ubatch-size', '128', '--jinja',
+        '--control-vector-scaled', 'qwen4-gsq/qwen4-35b-a3b-cvec-nht.gguf:1.0',
+        '--cvec-mode', 'project',
+        '--control-vector-layer-range', '1 39',
         '--host', '0.0.0.0', '--port', '8888', '--api-key-file', key.as_posix(),
     ]
 
