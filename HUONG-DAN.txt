@@ -1,8 +1,8 @@
-IMAGE DA BUILD VA UPLOAD XONG - 09/12/2026
+BAN SUA ENGINE b13101 - KIEM TRA WORKFLOW PUSH THANH CONG TRUOC KHI THUE
 Khong can cai Docker tren PC, upload script hay build lai.
 
 DIEN TEMPLATE VAST
-Image Path:Tag: cutetrung/qwen128k:prism-b12335-iq3xxs
+Image Path:Tag: cutetrung/qwen128k:llama-b13101-iq3xxs
 Launch Mode: Interactive shell server, SSH
 Port: 8888 TCP
 Container disk size: 64 GB
@@ -15,7 +15,7 @@ nohup /usr/local/bin/start-qwen >> /var/log/qwen/server.log 2>&1 < /dev/null &
 CHON MAY
 GPU: RTX 3090/4090 24 GB; CPU RAM: >=64 GB; Min CUDA Version: >=12.8.
 Trong Search, dat MUC TOI DA cua $TB(Download) va $TB(Upload) = 0 neu co host.
-May moi van tai khoang 28.93 GB image neu chua co cache. Phi mang tuy host.
+May moi van tai khoang 29 GB image neu chua co cache. Phi mang tuy host.
 Phan mem va model da co san; khi container bat khong cai goi hay tai model nua.
 
 SAU KHI MAY BAT, MO CMD TRONG BITVISE
@@ -30,9 +30,9 @@ Base URL: http://IP_PUBLIC:CONG_PUBLIC_CUA_8888/v1
 API key: gia tri lay bang lenh cat ben tren.
 IP va cong public xem o IP/Port Info cua Vast. Cho server san sang moi ket noi.
 
-DA KIEM TRA: build, SHA256 binary + 2 file model, launcher va upload Docker Hub.
+WORKFLOW KIEM TRA: SHA256 binary + 2 file model, tokenizer that, launcher va push Docker Hub.
 CHUA KIEM TRA: inference 128K tren GPU thuc. Cau hinh 131072 token, 1 slot.
-Engine PrismML llama.cpp; khong dung Strata hay projection control vector cua Strata.
+Engine ggml-org llama.cpp b13101; khong dung Strata hay projection control vector cua Strata.
 
 Docker Hub: https://hub.docker.com/r/cutetrung/qwen128k/tags
-Build: https://github.com/btbaotrung90/qwen128k-docker/actions/runs/48331706405
+Build: https://github.com/btbaotrung90/qwen128k-docker/actions/workflows/docker-hub.yml

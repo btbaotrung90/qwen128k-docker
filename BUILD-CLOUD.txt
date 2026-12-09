@@ -1,7 +1,7 @@
 BUILD TREN GITHUB ACTIONS - KHONG CAI DOCKER VAO MAY CA NHAN
 
 Da co san workflow: .github/workflows/docker-hub.yml
-Image dich: cutetrung/qwen128k:prism-b12335-iq3xxs
+Image dich: cutetrung/qwen128k:llama-b13101-iq3xxs
 Chi co image that sau khi workflow build va push thanh cong.
 
 1. Tao repository Public tren GitHub, vi du qwen128k-docker.
@@ -20,10 +20,10 @@ Chi co image that sau khi workflow build va push thanh cong.
 Runner Ubuntu tieu chuan tren repository Public duoc GitHub mien phi.
 Workflow khong upload model/image vao GitHub Artifacts hay GitHub Packages.
 Workflow xoa SDK khong dung chi tren runner tam cua GitHub, roi kiem tra
-con it nhat 55 GiB truoc khi tai model. Neu thieu, job dung va bao loi.
+con it nhat 55 GiB truoc khi keo cac lop image da co model. Neu thieu, job dung va bao loi.
 Khong tu dong chuyen sang runner tinh phi.
 
-Build nay tai model khoang 27 GB va upload image len Docker Hub mot lan.
+Build nay keo image cu theo digest co dinh, thay engine 231 MB va giu cac lop model.
 Khong can GPU, khong bien dich llama.cpp/CUDA. Moi lan thu chay lai job
 tren runner moi co the phai tai lai, vi khong luu cache model tren GitHub.
 

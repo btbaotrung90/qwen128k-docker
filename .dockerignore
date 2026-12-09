@@ -5,3 +5,5 @@
 !SOURCES.txt
 !licenses/
 !licenses/**
+!tests/
+!tests/probe_tokenizer.sh

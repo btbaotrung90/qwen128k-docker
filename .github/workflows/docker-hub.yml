@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
-      IMAGE: cutetrung/qwen128k:prism-b12335-iq3xxs
+      IMAGE: cutetrung/qwen128k:llama-b13101-iq3xxs
     steps:
       - name: Require public repository and Docker Hub credentials
         env:
@@ -55,7 +55,7 @@ jobs:
           df -h /var/lib/docker
           available=$(df -B1 --output=avail /var/lib/docker | tail -n 1 | tr -d ' ')
           if (( available < 55 * 1024 * 1024 * 1024 )); then
-            echo "::error::Less than 55 GiB free. Stopping before the 27 GB model download."
+            echo "::error::Less than 55 GiB free. Stopping before pulling the model layers."
             exit 1
           fi
 
@@ -70,11 +70,14 @@ jobs:
           mkdir -p "$DOCKER_CONFIG"
           printf '%s' "$DOCKERHUB_TOKEN" | docker login --username cutetrung --password-stdin
 
-      - name: Build the complete image with its model
+      - name: Replace the engine and check the baked model vocabulary
         run: docker build --platform linux/amd64 --progress plain --tag "$IMAGE" .
 
       - name: Verify the model is present without downloading anything
         run: docker run --rm --entrypoint python3 "$IMAGE" /opt/qwen/runtime.py --verify-image
+
+      - name: Verify the real Qwen4 tokenizer before publishing
+        run: docker run --rm --entrypoint /opt/qwen/probe_tokenizer.sh "$IMAGE"
 
       - name: Push to Docker Hub
         run: docker push "$IMAGE"
@@ -86,10 +89,10 @@ jobs:
           docker manifest inspect "$IMAGE" > "$RUNNER_TEMP/qwen-manifest.json"
           {
             echo '### Image uploaded'
-            echo 'Image Path:Tag: `cutetrung/qwen128k:prism-b12335-iq3xxs`'
+            echo 'Image Path:Tag: `cutetrung/qwen128k:llama-b13101-iq3xxs`'
             echo 'Vast: SSH launch mode; TCP 8888; container disk 64 GB.'
             echo 'Paste vast-onstart.txt into the On-start Script field.'
-            echo 'Build and model hashes verified. GPU inference at 128K is not yet tested.'
+            echo 'Binary/model hashes and the actual Qwen4 tokenizer verified. GPU inference at 128K is not yet tested.'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Remove the temporary Docker login

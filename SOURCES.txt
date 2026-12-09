@@ -1,6 +1,9 @@
-Engine: PrismML-Eng/llama.cpp, release prism-b12335-2a9effa (MIT).
-https://github.com/PrismML-Eng/llama.cpp/releases/tag/prism-b12335-2a9effa
-https://github.com/PrismML-Eng/llama.cpp/blob/prism-b12335-2a9effa/LICENSE
+Engine: ggml-org/llama.cpp, release b13101 (MIT).
+Source commit: 882eca0e008e73a3f475e86416c10d59c6c0ca90.
+https://github.com/ggml-org/llama.cpp/releases/tag/b13101
+https://github.com/ggml-org/llama.cpp/blob/b13101/LICENSE
+CUDA 12.8 Linux binary SHA256:
+1825a63a286205a20daf900ee1024354d8df1e1dc1222454c352c68aacc196d9
 
 Model files: alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF.
 Pinned revision: 59f77ab10d7e4ff89294806b0c9d2ca3ab705487.
@@ -15,6 +18,9 @@ Base image: NVIDIA CUDA 12.8.1 runtime, Ubuntu 24.04, linux/amd64.
 NVIDIA CUDA and Ubuntu package licenses also apply.
 https://hub.docker.com/r/nvidia/cuda
 
-At package creation: launcher unit tests and syntax checks only.
-A successful Docker build verifies the two model SHA256 hashes and file presence.
+Reused model layers: cutetrung/qwen128k at immutable digest
+sha256:eefc8cfbcfa9ee21cd86ab9866c7371128d78bd627780f9a48049da21b757ad6.
+The inherited Prism engine is replaced because it lacks the qwen4 tokenizer.
+A successful Docker build verifies both model SHA256 hashes, file presence,
+and tokenizes actual model vocabulary with the new engine before publication.
 GPU/full-context inference validation must be performed separately.

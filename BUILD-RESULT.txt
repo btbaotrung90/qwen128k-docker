@@ -1,3 +1,6 @@
+SUPERSEDED: the original Prism engine below cannot read tokenizer qwen4.
+Replacement b13101 build/push pending verification.
+
 Build and upload verified: 2026-12-09 22:23:20 Asia/Saigon (UTC+07:00)
 Image: cutetrung/qwen128k:prism-b12335-iq3xxs
 Visibility: Public

@@ -1,12 +1,12 @@
-DA BUILD VA UPLOAD LEN DOCKER HUB - 09/12/2026.
-Da xac minh image Public, linux/amd64. Chua kiem thu GPU 128K.
-Image tai ve khoang 28.93 GB neu host chua co cache.
+BAN SUA ENGINE b13101 - CHI DUNG SAU KHI WORKFLOW PUSH THANH CONG.
+Image linux/amd64. Kiem tra tag tren Docker Hub truoc khi thue. Chua kiem thu GPU 128K.
+Image tai ve khoang 29 GB neu host chua co cache.
 
 Template Name:
 Qwen 128K - cutetrung
 
 Image Path:Tag:
-cutetrung/qwen128k:prism-b12335-iq3xxs
+cutetrung/qwen128k:llama-b13101-iq3xxs
 
 Launch Mode:
 Interactive shell server, SSH
