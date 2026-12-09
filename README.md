@@ -3,10 +3,15 @@
 Đóng gói llama.cpp bản PrismML có sẵn, CUDA runtime và hai file GGUF vào Docker.
 Chạy build trên GitHub Actions; máy cá nhân không cần cài Docker.
 
-Image đích: `cutetrung/qwen128k:prism-b12335-iq3xxs`.
-Chỉ dùng đường dẫn này sau khi workflow **build và push thành công**.
+Image đã phát hành: `cutetrung/qwen128k:prism-b12335-iq3xxs`.
+[Build và push thành công ngày 09/12/2026](https://github.com/btbaotrung90/qwen128k-docker/actions/runs/48331706405).
+[Docker Hub Public](https://hub.docker.com/r/cutetrung/qwen128k/tags), linux/amd64, dung lượng tải khoảng 28,93 GB nếu host chưa có cache.
+Digest đã đối chiếu với log push: `sha256:eefc8cfbcfa9ee21cd86ab9866c7371128d78bd627780f9a48049da21b757ad6`.
 
-## Chạy build
+Để dùng ngay, xem `HUONG-DAN.txt` và `vast-template-cutetrung.txt`.
+Không cần cài Docker trên PC hoặc chạy lại build.
+
+## Chạy lại build khi cần thay đổi image
 
 1. Docker Hub: tạo repository Public `cutetrung/qwen128k`.
 2. Tạo Docker Hub Personal Access Token có quyền Read & Write.

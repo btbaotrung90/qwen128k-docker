@@ -1,5 +1,6 @@
-CAU HINH DU KIEN - CHI DUNG SAU KHI BUILD VA PUSH THANH CONG.
-Hien chua co image duoc xac nhan ton tai tai duong dan ben duoi.
+DA BUILD VA UPLOAD LEN DOCKER HUB - 09/12/2026.
+Da xac minh image Public, linux/amd64. Chua kiem thu GPU 128K.
+Image tai ve khoang 28.93 GB neu host chua co cache.
 
 Template Name:
 Qwen 128K - cutetrung

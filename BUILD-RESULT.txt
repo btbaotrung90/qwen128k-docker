@@ -1,0 +1,15 @@
+Build and upload verified: 2026-12-09 22:23:20 Asia/Saigon (UTC+07:00)
+Image: cutetrung/qwen128k:prism-b12335-iq3xxs
+Visibility: Public
+Platform: linux/amd64
+Digest: sha256:eefc8cfbcfa9ee21cd86ab9866c7371128d78bd627780f9a48049da21b757ad6
+Docker Hub reported image size: 28927413779 bytes (~28.93 GB)
+Source commit: ef54035c9de17b3effb157582912902b30dc6fb1
+Run: https://github.com/btbaotrung90/qwen128k-docker/actions/runs/48331706405
+Job: https://github.com/btbaotrung90/qwen128k-docker/actions/runs/48331706405/job/148401726645
+
+Passed: 4 launcher tests, binary/model SHA256 checks, image build,
+CPU-only baked-file verification, registry push and manifest verification.
+Anonymous Docker Hub API confirmed Public, active tag and matching digest.
+No Docker engine was installed on the user's PC.
+GPU inference, including a full 128K prompt, remains untested.
