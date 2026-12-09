@@ -2,10 +2,9 @@
 
 ## Chỗ chỉnh model trong repo này
 
-- **Nguồn tải model:** [model-config.json](model-config.json). `files[].url` là link
-  GGUF từ Hugging Face; `filename` là tên lưu trong `/opt/qwen/models`; `size` là
-  số byte; `sha256` kiểm tra file tải đúng. `model_file` trỏ file chính hoặc shard
-  đầu tiên; `alias` là tên model dùng trong agent.
+- **Nguồn tải model:** [model-config.json](model-config.json). Chỉ cần `alias`
+  (tên model trong agent) và `files` (danh sách link tải GGUF từ Hugging Face).
+  Không cần điền tên file, dung lượng hay SHA256.
 - **Tham số chạy:** [runtime.py](runtime.py), hàm `server_command()`: context,
   cổng, GPU, cache và batch. Đã bỏ ba cờ control vector/projection người dùng thêm.
 - **Tên image:** workflow tự tạo `cutetrung/qwen128k:vN`, với `N` là số lượt build
@@ -17,22 +16,20 @@
 - **Khởi động:** vẫn `/usr/local/bin/start-qwen`; không cần nhớ thêm lệnh chạy model.
 
 Dockerfile bắt đầu từ CUDA runtime, tải bộ chạy có sẵn rồi gọi
-`python3 /opt/qwen/download_model.py`. Script đọc `model-config.json`, dùng aria2
-có hiển thị tiến độ và kiểm tra GGUF/SHA256. Khi container chạy, launcher chỉ đọc
-các file đã có sẵn, không tải model.
+`python3 /opt/qwen/download_model.py`. Script tự lấy dung lượng và SHA256 từ
+Hugging Face, tải bằng aria2 có hiển thị tiến độ rồi kiểm tra file. Nếu link dùng
+`main`, build chốt commit trước khi tải để metadata khớp nội dung. Thông tin kiểm
+tra được lưu trong image; khởi động không cần gọi Hugging Face hoặc tải model.
 
-Muốn đổi model: cập nhật đầy đủ `files`, `model_file`, `alias`; với model nhiều
-shard phải liệt kê đủ và giữ đúng tên shard. Kiểm tra lại các tham số trong
+Muốn đổi model: sửa `alias` và các link trong `files`. Dùng link tải trực tiếp
+`https://huggingface.co/.../resolve/.../ten-model.gguf`. Model một file chỉ cần
+một link. Model nhiều shard: liệt kê đủ link theo thứ tự 00001, 00002...;
+link đầu là model chính. Kiểm tra lại các tham số trong
 `runtime.py`: cấu hình 128K và tensor n-gram hiện tại được chọn cho Qwen đang dùng,
 không bảo đảm phù hợp mọi model. Bản llama.cpp b13101 cũng phải hỗ trợ model mới.
-SHA256 và dung lượng lấy từ thông tin file thực trên Hugging Face, không tự đoán.
-
-Quy ước tên: `alias` là tên tự chọn cho agent; `model_file` phải trùng chính xác
-một `filename`. Với model chia shard, giữ cùng tiền tố và dạng
-`TEN-00001-of-00002.gguf`, `TEN-00002-of-00002.gguf`; chọn shard đầu làm
-`model_file`. N-gram của Qwen có tên khác trên Hugging Face nhưng được lưu thành
-shard `00002` để llama.cpp tự tìm đúng phần còn lại. Chỉ đổi tên file không thay
-đổi kiểu lượng tử hóa hay nội dung model.
+Tên file tự lấy từ link. Riêng model Qwen hiện tại, đặt link model trước, link
+n-gram sau: script tự lưu n-gram thành tên shard `00002` để llama.cpp tìm được.
+Cấu hình hiện tại đã điền sẵn đủ hai link; giữ model này thì không cần sửa gì.
 
 **Cập nhật source này chưa tự thay đổi image đã phát hành.** Sau khi sửa config,
 chạy Actions → Build Qwen 128K and push to Docker Hub → Run workflow, chờ push

@@ -11,7 +11,7 @@ https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF
 Upstream base model: Qwen/Qwen4-35B-A3B (Apache-2.0).
 Quantization: ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF (Apache-2.0).
 Both GGUF byte streams are unchanged. The n-gram file is saved directly under
-the expected second-shard filename, as declared in model-config.json.
+the expected second-shard filename, inferred from the ordered links in model-config.json.
 The author's projection-mode control vector is NOT applied by this image.
 This image therefore does not claim equivalent "Uncensored" behavior.
 
@@ -19,8 +19,11 @@ Base image: NVIDIA CUDA 12.8.1 runtime, Ubuntu 24.04, linux/amd64.
 NVIDIA CUDA and Ubuntu package licenses also apply.
 https://hub.docker.com/r/nvidia/cuda
 
-Model download URLs, sizes and SHA256 hashes are declared in model-config.json.
-download_model.py fetches them with aria2 during the Docker build.
+model-config.json contains only the alias and an ordered list of HF download URLs.
+download_model.py obtains sizes/SHA256 from the Hugging Face metadata API, pins
+URLs to the resolved commit and downloads with aria2 during the Docker build.
+After verification it stores the resolved metadata in the image's config for
+offline startup. The source config on GitHub remains a simple list of links.
 The current Dockerfile uses the CUDA runtime base directly instead of inheriting
 the earlier image's fixed Qwen model layers.
 A successful Docker build verifies both model SHA256 hashes, file presence,

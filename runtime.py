@@ -10,12 +10,14 @@ from download_model import load_config
 
 MODEL_CONFIG = load_config(Path(__file__).with_name('model-config.json'))
 MODEL_FILE = MODEL_CONFIG['model_file']
-MODEL_FILES = {item['filename']: item['size'] for item in MODEL_CONFIG['files']}
+MODEL_FILES = {item['filename']: item.get('size') for item in MODEL_CONFIG['files']}
 SERVER = '/opt/llama/llama-server'
 
 
 def validate_models(root):
     for name, size in MODEL_FILES.items():
+        if size is None:
+            raise RuntimeError('Chua co thong tin model. Can build image bang workflow truoc khi chay.')
         path = root/name
         if not path.is_file() or path.stat().st_size != size:
             raise RuntimeError(f'Model thieu hoac sai dung luong: {path}')

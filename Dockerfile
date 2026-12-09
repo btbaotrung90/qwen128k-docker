@@ -22,7 +22,8 @@ RUN mkdir -p /opt/llama \
     && rm /tmp/llama-b13101.tar.gz \
     && /opt/llama/llama-server --help > /opt/qwen/server-help.txt
 
-# EDIT model-config.json to change the model source and GGUF filenames.
+# EDIT model-config.json: alias and ordered HF links only.
+# Build resolves sizes/hashes and saves them in the image for offline startup.
 COPY model-config.json download_model.py /opt/qwen/
 RUN python3 /opt/qwen/download_model.py
 

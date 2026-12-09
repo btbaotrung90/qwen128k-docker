@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build-time GGUF download. The runtime imports config only, never downloads."""
+"""Resolve simple HF links and download GGUFs at build time, never at startup."""
 import argparse
 import hashlib
 import json
@@ -8,11 +8,16 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, unquote, urlsplit
+from urllib.request import Request, urlopen
 
 
 def load_config(path):
     config = json.loads(Path(path).read_text(encoding='utf-8'))
+    return normalize_config(config)
+
+
+def normalize_config(config):
     if not isinstance(config, dict):
         raise ValueError('Config phai la JSON object.')
     if not isinstance(config.get('alias'), str) or not config['alias'].strip():
@@ -21,30 +26,91 @@ def load_config(path):
     if not isinstance(files, list) or not files:
         raise ValueError('files phai chua it nhat mot file GGUF.')
     names = set()
-    for item in files:
+    normalized = []
+    split = None
+    for index, source in enumerate(files, 1):
+        item = {'url': source} if isinstance(source, str) else source
         if not isinstance(item, dict):
-            raise ValueError('Moi phan tu files phai la JSON object.')
-        name = item.get('filename', '')
+            raise ValueError('Moi phan tu files phai la link tai GGUF.')
+        item = dict(item)
+        url = item.get('url')
+        if not isinstance(url, str):
+            raise ValueError('Thieu URL tai GGUF.')
+        parsed = urlsplit(url)
+        if (parsed.scheme not in ('http', 'https') or not parsed.netloc
+                or any(ord(char) < 32 for char in url)):
+            raise ValueError('URL tai GGUF khong hop le.')
+        name = item.get('filename', unquote(parsed.path.rsplit('/', 1)[-1]))
         if (not isinstance(name, str) or not name.lower().endswith('.gguf')
                 or any(char in name for char in '/\\:') or name.startswith('-')
                 or any(ord(char) < 32 for char in name)):
             raise ValueError('filename phai la ten GGUF, khong chua duong dan.')
+        if index == 1:
+            split = re.fullmatch(r'(.+)-(\d{5})-of-(\d{5})\.gguf', name)
+            if split and (int(split[2]) != 1 or int(split[3]) != len(files)):
+                raise ValueError('Liet ke du shard theo thu tu, bat dau bang 00001.')
+        if split:
+            expected = f'{split[1]}-{index:05d}-of-{split[3]}.gguf'
+            # This Qwen model publishes its second shard as a shared n-gram table.
+            shared_ngram = (index == 2 and len(files) == 2
+                            and split[1].startswith('Qwen4-35B-A3B-')
+                            and re.fullmatch(r'Qwen4-35B-A3B-ngram-[\w.-]+\.gguf', name))
+            if name != expected and not shared_ngram:
+                raise ValueError(f'Sai thu tu hoac ten shard: can {expected}')
+            name = expected
         if name.casefold() in names:
             raise ValueError(f'Trung filename: {name}')
         names.add(name.casefold())
-        url = item.get('url')
-        if not isinstance(url, str):
-            raise ValueError(f'Thieu URL cho {name}')
-        parsed = urlsplit(url)
-        if parsed.scheme not in ('http', 'https') or not parsed.netloc:
-            raise ValueError(f'URL khong hop le cho {name}')
-        if type(item.get('size')) is not int or item['size'] < 4:
+        item['filename'] = name
+        if 'size' in item and (type(item['size']) is not int or item['size'] < 4):
             raise ValueError(f'size phai la so byte cua file {name}')
-        if not isinstance(item.get('sha256'), str) or not re.fullmatch(r'[0-9a-fA-F]{64}', item['sha256']):
+        if 'sha256' in item and (not isinstance(item['sha256'], str)
+                                or not re.fullmatch(r'[0-9a-fA-F]{64}', item['sha256'])):
             raise ValueError(f'SHA256 khong hop le cho {name}')
-    if config.get('model_file') not in [item['filename'] for item in files]:
+        normalized.append(item)
+    model_file = config.get('model_file', normalized[0]['filename'])
+    if model_file not in [item['filename'] for item in normalized]:
         raise ValueError('model_file phai trung filename cua mot file trong files.')
-    return config
+    return {'alias': config['alias'], 'model_file': model_file, 'files': normalized}
+
+
+def fetch_metadata(repo, revision):
+    url = f'https://huggingface.co/api/models/{quote(repo, safe="/")}/revision/{quote(revision, safe="")}?blobs=true'
+    request = Request(url, headers={'User-Agent': 'qwen-image-builder'})
+    with urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def resolve_config(config):
+    """Fetch integrity metadata once per HF revision; pin moving branch URLs."""
+    resolved = normalize_config(config)
+    metadata_cache = {}
+    for item in resolved['files']:
+        if 'size' in item and 'sha256' in item:
+            continue  # Supports the resolved config baked into the image.
+        parsed = urlsplit(item['url'])
+        parts = parsed.path.strip('/').split('/', 4)
+        if (parsed.scheme != 'https' or parsed.netloc != 'huggingface.co'
+                or len(parts) != 5 or parts[2] != 'resolve'):
+            raise ValueError('Dung link Hugging Face /resolve/... de tu lay dung luong va SHA256.')
+        repo = '/'.join(unquote(part) for part in parts[:2])
+        revision, remote_name = unquote(parts[3]), unquote(parts[4])
+        cache_key = (repo, revision)
+        if cache_key not in metadata_cache:
+            print(f'Lay dung luong va SHA256 tu Hugging Face: {repo} @ {revision}', flush=True)
+            metadata_cache[cache_key] = fetch_metadata(repo, revision)
+        metadata = metadata_cache[cache_key]
+        commit = metadata.get('sha', '')
+        if not isinstance(commit, str) or not re.fullmatch(r'[0-9a-fA-F]{40}', commit):
+            raise ValueError('Hugging Face khong tra ve commit hop le.')
+        entry = next((entry for entry in metadata.get('siblings', [])
+                      if entry.get('rfilename') == remote_name), None)
+        if entry is None:
+            raise ValueError(f'Khong tim thay file tren Hugging Face: {remote_name}')
+        item['size'] = entry.get('size')
+        item['sha256'] = (entry.get('lfs') or {}).get('sha256')
+        item['url'] = f'https://huggingface.co/{quote(repo, safe="/")}/resolve/{commit}/{quote(remote_name, safe="/")}'
+    return normalize_config(resolved)
 
 
 def verify_file(path, item):
@@ -91,7 +157,14 @@ def main():
     parser.add_argument('--config', type=Path, default=Path(__file__).with_name('model-config.json'))
     parser.add_argument('--directory', type=Path, default=Path('/opt/qwen/models'))
     args = parser.parse_args()
-    download_models(load_config(args.config), args.directory)
+    resolved = resolve_config(load_config(args.config))
+    download_models(resolved, args.directory)
+    # Only the image's config is enriched, after all downloads pass validation.
+    # Runtime can then check sizes offline without contacting Hugging Face.
+    temporary = args.config.with_suffix('.json.tmp')
+    temporary.write_text(json.dumps(resolved, indent=2) + '\n', encoding='utf-8')
+    temporary.replace(args.config)
+    print('Da luu thong tin kiem tra trong image; khoi dong khong can truy cap Hugging Face.', flush=True)
 
 
 if __name__ == '__main__':

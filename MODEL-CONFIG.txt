@@ -2,15 +2,21 @@ GIU NGUYEN REPO: btbaotrung90/qwen128k-docker
 
 1. DOI NGUON TAI MODEL
 Mo file model-config.json tren GitHub.
-- files[].url: link tai truc tiep GGUF tu Hugging Face (/resolve/..., khong phai /blob/...)
-- files[].filename: ten file se luu ben trong Docker.
-- files[].size: dung luong that, tinh bang byte.
-- files[].sha256: SHA256 cua file GGUF that.
-- model_file: trung filename cua model chinh; model nhieu shard thi chon shard dau.
 - alias: ten dien vao agent.
-Model mot file: files chi co mot muc. Model nhieu shard: liet ke du cac shard.
-Config hien tai da dien du hai file Qwen dang dung; khong can sua neu giu model nay.
-Trong model Qwen nay, ngram duoc tai va luu truc tiep thanh ten shard 00002.
+- files: danh sach link tai truc tiep GGUF tu Hugging Face (/resolve/..., khong phai /blob/...).
+KHONG CAN DIEN filename, model_file, size HAY sha256.
+Build tu lay dung luong/SHA256 va kiem tra file tai ve.
+
+Mau (thay link minh hoa bang link GGUF that):
+{
+  "alias": "ten-model-cua-ban",
+  "files": ["https://huggingface.co/USER/REPO/resolve/main/model.gguf"]
+}
+
+Model mot file: mot link. Model nhieu shard: du link, theo thu tu 00001, 00002...
+Link dau tien la model chinh. Ten file tu lay tu link.
+Qwen hien tai: link model truoc, link ngram sau; script tu doi ten ngram thanh shard 00002.
+Config da dien san hai link Qwen; giu model nay thi khong can sua gi.
 
 2. DOI THAM SO CHAY
 Mo runtime.py, tim ham server_command().
@@ -36,11 +42,6 @@ File download_model.py chi chay trong luc build Docker.
 May thue khong chay download_model.py; model da co san trong image khi build xong.
 Sua file tren GitHub khong tu cap nhat image, va image moi khong tu doi instance dang chay.
 
-QUY UOC TEN
-- alias: ten tu chon de dien vao agent, vi du qwen4-35b-a3b.
-- filename: ten GGUF luu trong Docker; giu ten goc neu khong can doi.
-- model_file: phai trung filename cua file chinh hoac shard dau.
-- Nhieu shard: TEN-00001-of-00002.gguf, TEN-00002-of-00002.gguf.
-  Giu cung TEN va tong so shard; khong dat moi shard mot tien to khac nhau.
-- url co the co ten khac filename; ngram Qwen duoc luu thanh shard 00002 co chu dich.
-- Doi ten file khong doi noi dung hay kieu quant cua model.
+Thong tin dung luong va SHA256 chi duoc luu them vao config ben trong image khi build xong.
+File config tren GitHub van chi co alias va danh sach link.
+Khoi dong instance khong can goi Hugging Face de lay lai thong tin nay.

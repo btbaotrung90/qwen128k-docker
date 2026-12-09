@@ -1,4 +1,5 @@
-SOURCE UPDATE: model-config.json now controls downloads and the model entry file.
+SOURCE UPDATE: model-config.json now needs only alias and ordered HF download links.
+Build automatically resolves sizes/SHA256 and filenames, including the Qwen n-gram shard.
 The workflow now assigns vN/vN-rM tags and reports the uploaded tag in log/Summary.
 This configuration refactor has local tests, but has NOT been rebuilt/pushed yet.
 The verified image below is the previously published build, not the new source.
