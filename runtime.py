@@ -6,12 +6,11 @@ import socket
 import subprocess
 import sys
 from pathlib import Path
+from download_model import load_config
 
-MODEL_STEM = 'Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS'
-MODEL_FILES = {
-    MODEL_STEM + '-00001-of-00002.gguf': 15537914144,
-    MODEL_STEM + '-00002-of-00002.gguf': 11520258240,
-}
+MODEL_CONFIG = load_config(Path(__file__).with_name('model-config.json'))
+MODEL_FILE = MODEL_CONFIG['model_file']
+MODEL_FILES = {item['filename']: item['size'] for item in MODEL_CONFIG['files']}
 SERVER = '/opt/llama/llama-server'
 
 
@@ -43,16 +42,13 @@ def ensure_api_key(state):
 
 def server_command(model_dir, key):
     return [
-        SERVER, '--model', (model_dir/(MODEL_STEM + '-00001-of-00002.gguf')).as_posix(),
-        '--alias', 'qwen4-35b-a3b', '--ctx-size', '131072', '--parallel', '1',
+        SERVER, '--model', (model_dir/MODEL_FILE).as_posix(),
+        '--alias', MODEL_CONFIG['alias'], '--ctx-size', '131072', '--parallel', '1',
         '--n-gpu-layers', 'auto', '--fit', 'on', '--fit-ctx', '131072',
         '--fit-target', '1024', '--flash-attn', 'on',
         '--cache-type-k', 'q8_0', '--cache-type-v', 'q8_0',
         '--override-tensor', r'^per_layer_token_embd\.weight$=CPU',
         '--batch-size', '512', '--ubatch-size', '128', '--jinja',
-        '--control-vector-scaled', 'qwen4-gsq/qwen4-35b-a3b-cvec-nht.gguf:1.0',
-        '--cvec-mode', 'project',
-        '--control-vector-layer-range', '1 39',
         '--host', '0.0.0.0', '--port', '8888', '--api-key-file', key.as_posix(),
     ]
 
@@ -62,7 +58,7 @@ def main():
     model_dir = Path('/opt/qwen/models')
     validate_models(model_dir)
     if sys.argv[1:] == ['--verify-image']:
-        print('Hai shard GGUF co san trong image; chua kiem thu GPU.')
+        print(f'{len(MODEL_FILES)} file GGUF co san trong image; chua kiem thu GPU.')
         return
     if sys.argv[1:]:
         raise RuntimeError('Chay start-qwen khong can tham so.')

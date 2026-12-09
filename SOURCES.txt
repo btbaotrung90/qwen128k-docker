@@ -10,7 +10,8 @@ Pinned revision: 59f77ab10d7e4ff89294806b0c9d2ca3ab705487.
 https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF
 Upstream base model: Qwen/Qwen4-35B-A3B (Apache-2.0).
 Quantization: ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF (Apache-2.0).
-Both GGUF byte streams are unchanged. Only the second-shard symlink is added.
+Both GGUF byte streams are unchanged. The n-gram file is saved directly under
+the expected second-shard filename, as declared in model-config.json.
 The author's projection-mode control vector is NOT applied by this image.
 This image therefore does not claim equivalent "Uncensored" behavior.
 
@@ -18,9 +19,10 @@ Base image: NVIDIA CUDA 12.8.1 runtime, Ubuntu 24.04, linux/amd64.
 NVIDIA CUDA and Ubuntu package licenses also apply.
 https://hub.docker.com/r/nvidia/cuda
 
-Reused model layers: cutetrung/qwen128k at immutable digest
-sha256:eefc8cfbcfa9ee21cd86ab9866c7371128d78bd627780f9a48049da21b757ad6.
-The inherited Prism engine is replaced because it lacks the qwen4 tokenizer.
+Model download URLs, sizes and SHA256 hashes are declared in model-config.json.
+download_model.py fetches them with aria2 during the Docker build.
+The current Dockerfile uses the CUDA runtime base directly instead of inheriting
+the earlier image's fixed Qwen model layers.
 A successful Docker build verifies both model SHA256 hashes, file presence,
 and tokenizes actual model vocabulary with the new engine before publication.
 GPU/full-context inference validation must be performed separately.

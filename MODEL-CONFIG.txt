@@ -1,0 +1,33 @@
+GIU NGUYEN REPO: btbaotrung90/qwen128k-docker
+
+1. DOI NGUON TAI MODEL
+Mo file model-config.json tren GitHub.
+- files[].url: link tai truc tiep GGUF tu Hugging Face (/resolve/..., khong phai /blob/...)
+- files[].filename: ten file se luu ben trong Docker.
+- files[].size: dung luong that, tinh bang byte.
+- files[].sha256: SHA256 cua file GGUF that.
+- model_file: trung filename cua model chinh; model nhieu shard thi chon shard dau.
+- alias: ten dien vao agent.
+Model mot file: files chi co mot muc. Model nhieu shard: liet ke du cac shard.
+Config hien tai da dien du hai file Qwen dang dung; khong can sua neu giu model nay.
+Trong model Qwen nay, ngram duoc tai va luu truc tiep thanh ten shard 00002.
+
+2. DOI THAM SO CHAY
+Mo runtime.py, tim ham server_command().
+Context, port, batch, cache, GPU nam o day. Da xoa ba dong control vector/projection.
+Khi doi model, phai kiem tra tham so 128K va override tensor co phu hop model moi.
+
+3. BUILD IMAGE SAU KHI LUU CONFIG
+Actions -> Build Qwen 128K and push to Docker Hub -> Run workflow -> main -> Run workflow.
+Cho job xanh va tag xuat hien tren Docker Hub.
+Ten image nam o dong IMAGE: trong .github/workflows/docker-hub.yml.
+Ban source nay chua duoc build/push lai tai thoi diem cap nhat config.
+
+4. CHAY TREN VAST
+Van dung template SSH, cong 8888 va On-start Script cu:
+mkdir -p /var/log/qwen
+nohup /usr/local/bin/start-qwen >> /var/log/qwen/server.log 2>&1 < /dev/null &
+
+File download_model.py chi chay trong luc build Docker.
+May thue khong chay download_model.py; model da co san trong image khi build xong.
+Sua file tren GitHub khong tu cap nhat image, va image moi khong tu doi instance dang chay.

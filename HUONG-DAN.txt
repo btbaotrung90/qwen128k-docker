@@ -1,4 +1,8 @@
-DA UPLOAD VA XAC MINH BAN SUA b13101 - 10/12/2026
+CHO DOI MODEL: model-config.json. CHO DOI THAM SO CHAY: runtime.py.
+Source moi can Run workflow de build/push; sua GitHub khong tu doi image.
+Xem MODEL-CONFIG.txt de biet tung truong config.
+
+DA UPLOAD VA XAC MINH BAN SUA b13101 - 10/12/2026 (IMAGE DA PHAT HANH TRUOC DO)
 Khong can cai Docker tren PC, upload script hay build lai.
 
 DIEN TEMPLATE VAST

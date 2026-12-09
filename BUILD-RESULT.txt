@@ -1,3 +1,7 @@
+SOURCE UPDATE: model-config.json now controls downloads and the model entry file.
+This configuration refactor has local tests, but has NOT been rebuilt/pushed yet.
+The verified image below is the previously published build, not the new source.
+
 Replacement engine build and upload verified: 2026-12-10 Asia/Saigon
 Image: cutetrung/qwen128k:llama-b13101-iq3xxs
 Visibility: Public

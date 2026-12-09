@@ -1,9 +1,12 @@
 *
 !Dockerfile
 !runtime.py
+!model-config.json
+!download_model.py
 !start-qwen
 !SOURCES.txt
 !licenses/
 !licenses/**
 !tests/
 !tests/probe_tokenizer.sh
+!tests/probe_server_args.py

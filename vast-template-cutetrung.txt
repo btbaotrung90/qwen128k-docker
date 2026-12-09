@@ -1,3 +1,4 @@
+Image duoi day la ban da phat hanh. Source model-config.json moi can build/push lai.
 DA UPLOAD VA XAC MINH BAN SUA b13101 - 10/12/2026.
 Da xac minh image Public, linux/amd64 va tokenizer qwen4. Chua kiem thu prompt du 128K tren GPU.
 Image tai ve khoang 29 GB neu host chua co cache.

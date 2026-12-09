@@ -2,5 +2,5 @@
 # A real integration check: reject binaries that cannot read this model's vocabulary.
 set -Eeuo pipefail
 engine=${1:-/opt/llama}
-model=${2:-/opt/qwen/models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf}
+model=${2:-$(python3 -c 'import json; print("/opt/qwen/models/" + json.load(open("/opt/qwen/model-config.json"))["model_file"])')}
 "$engine/llama-tokenize" -m "$model" -p 'Hello world' --ids

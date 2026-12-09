@@ -24,6 +24,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Image chua co du model; chua push.' }
     & docker run --rm --entrypoint /opt/qwen/probe_tokenizer.sh $qwenImage
     if ($LASTEXITCODE -ne 0) { throw 'Tokenizer qwen4 khong tuong thich; chua push.' }
+    & docker run --rm --entrypoint python3 $qwenImage /opt/qwen/tests/probe_server_args.py
+    if ($LASTEXITCODE -ne 0) { throw 'Tham so khoi dong khong hop le; chua push.' }
     & docker push $qwenImage
     if ($LASTEXITCODE -ne 0) { throw 'Push chua thanh cong; chua dung image nay tren Vast.' }
     Write-Host "Da push. Image Path:Tag tren Vast: $qwenImage"

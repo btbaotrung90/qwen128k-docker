@@ -23,9 +23,12 @@ Workflow xoa SDK khong dung chi tren runner tam cua GitHub, roi kiem tra
 con it nhat 55 GiB truoc khi keo cac lop image da co model. Neu thieu, job dung va bao loi.
 Khong tu dong chuyen sang runner tinh phi.
 
-Build nay keo image cu theo digest co dinh, thay engine 231 MB va giu cac lop model.
+Build nay tai engine 231 MB va cac file GGUF khai bao trong model-config.json.
 Khong can GPU, khong bien dich llama.cpp/CUDA. Moi lan thu chay lai job
 tren runner moi co the phai tai lai, vi khong luu cache model tren GitHub.
+
+Cho sua model: model-config.json. Cho sua tham so chay: runtime.py.
+download_model.py duoc Dockerfile goi khi build, khong chay luc bat instance.
 
 Vast van phai tai image khi may thue chua co cache. Chon host phi mang 0 $/TB.
 128K/GPU inference van can kiem tra tren instance that sau khi image da san sang.
