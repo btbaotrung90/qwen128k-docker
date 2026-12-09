@@ -1,13 +1,13 @@
-Image duoi day la ban da phat hanh. Source model-config.json moi can build/push lai.
-DA UPLOAD VA XAC MINH BAN SUA b13101 - 10/12/2026.
-Da xac minh image Public, linux/amd64 va tokenizer qwen4. Chua kiem thu prompt du 128K tren GPU.
-Image tai ve khoang 29 GB neu host chua co cache.
+Workflow moi tu tang tag vN, re-run tao vN-r2. Copy tag sau khi build/push thanh cong.
+Model Qwen mac dinh co image khoang 29 GB neu host chua co cache.
+Chua kiem thu prompt du 128K tren GPU.
 
 Template Name:
 Qwen 128K - cutetrung
 
 Image Path:Tag:
-cutetrung/qwen128k:llama-b13101-iq3xxs
+COPY DONG IMAGE TU SUMMARY CUA LUOT BUILD THANH CONG.
+Trong log co dong IMAGE DE DAN VAO VAST: cutetrung/qwen128k:vN
 
 Launch Mode:
 Interactive shell server, SSH

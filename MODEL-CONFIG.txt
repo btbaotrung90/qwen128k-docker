@@ -20,7 +20,11 @@ Khi doi model, phai kiem tra tham so 128K va override tensor co phu hop model mo
 3. BUILD IMAGE SAU KHI LUU CONFIG
 Actions -> Build Qwen 128K and push to Docker Hub -> Run workflow -> main -> Run workflow.
 Cho job xanh va tag xuat hien tren Docker Hub.
-Ten image nam o dong IMAGE: trong .github/workflows/docker-hub.yml.
+Tag tu tang theo luot build: cutetrung/qwen128k:vN.
+Re-run cung luot se tao vN-r2, vN-r3...; luot build loi van chiem mot so N.
+Sau khi push va kiem tra thanh cong, copy dong IMAGE DE DAN VAO VAST trong log,
+hoac copy o Image Path:Tag tren tab Summary. Khong can sua tag bang tay.
+Chi doi IMAGE_REPOSITORY trong workflow neu muon doi ten repository Docker Hub.
 Ban source nay chua duoc build/push lai tai thoi diem cap nhat config.
 
 4. CHAY TREN VAST
@@ -31,3 +35,12 @@ nohup /usr/local/bin/start-qwen >> /var/log/qwen/server.log 2>&1 < /dev/null &
 File download_model.py chi chay trong luc build Docker.
 May thue khong chay download_model.py; model da co san trong image khi build xong.
 Sua file tren GitHub khong tu cap nhat image, va image moi khong tu doi instance dang chay.
+
+QUY UOC TEN
+- alias: ten tu chon de dien vao agent, vi du qwen4-35b-a3b.
+- filename: ten GGUF luu trong Docker; giu ten goc neu khong can doi.
+- model_file: phai trung filename cua file chinh hoac shard dau.
+- Nhieu shard: TEN-00001-of-00002.gguf, TEN-00002-of-00002.gguf.
+  Giu cung TEN va tong so shard; khong dat moi shard mot tien to khac nhau.
+- url co the co ten khac filename; ngram Qwen duoc luu thanh shard 00002 co chu dich.
+- Doi ten file khong doi noi dung hay kieu quant cua model.

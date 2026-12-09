@@ -1,7 +1,9 @@
 BUILD TREN GITHUB ACTIONS - KHONG CAI DOCKER VAO MAY CA NHAN
 
 Da co san workflow: .github/workflows/docker-hub.yml
-Image dich: cutetrung/qwen128k:llama-b13101-iq3xxs
+Image dich tu dong: cutetrung/qwen128k:vN (N la so luot build tren GitHub).
+Re-run cung luot tao vN-r2, vN-r3... de khong ghi de image truoc.
+Tag chinh xac duoc in trong log va Summary sau khi push/kiem tra thanh cong.
 Chi co image that sau khi workflow build va push thanh cong.
 
 1. Tao repository Public tren GitHub, vi du qwen128k-docker.

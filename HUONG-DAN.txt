@@ -6,7 +6,9 @@ DA UPLOAD VA XAC MINH BAN SUA b13101 - 10/12/2026 (IMAGE DA PHAT HANH TRUOC DO)
 Khong can cai Docker tren PC, upload script hay build lai.
 
 DIEN TEMPLATE VAST
-Image Path:Tag: cutetrung/qwen128k:llama-b13101-iq3xxs
+Image Path:Tag: copy nguyen dong image o Summary cua luot build moi da thanh cong.
+Workflow tu tao cutetrung/qwen128k:vN; re-run tao vN-r2, vN-r3...
+Trong log tim dong: IMAGE DE DAN VAO VAST: ...
 Launch Mode: Interactive shell server, SSH
 Port: 8888 TCP
 Container disk size: 64 GB

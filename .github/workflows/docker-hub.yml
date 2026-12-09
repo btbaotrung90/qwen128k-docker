@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
-      IMAGE: cutetrung/qwen128k:llama-b13101-iq3xxs
+      IMAGE_REPOSITORY: cutetrung/qwen128k
     steps:
       - name: Require public repository and Docker Hub credentials
         env:
@@ -38,11 +38,25 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set image version
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$GITHUB_RUN_NUMBER" =~ ^[1-9][0-9]*$ || ! "$GITHUB_RUN_ATTEMPT" =~ ^[1-9][0-9]*$ ]]; then
+            echo '::error::Invalid GitHub run number or attempt.'
+            exit 1
+          fi
+          qwen_version="v${GITHUB_RUN_NUMBER}"
+          if (( GITHUB_RUN_ATTEMPT > 1 )); then
+            qwen_version="${qwen_version}-r${GITHUB_RUN_ATTEMPT}"
+          fi
+          printf 'IMAGE=%s:%s\n' "$IMAGE_REPOSITORY" "$qwen_version" >> "$GITHUB_ENV"
+
       - name: Test model configuration, real downloads and the launcher
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends aria2
-          python3 -m unittest discover -s tests -v
+          sudo apt-get install -y --no-install-recommends aria2 python3-yaml
+          /usr/bin/python3 -m unittest discover -s tests -v
 
       - name: Free unused SDKs on this disposable GitHub runner
         shell: bash
@@ -93,12 +107,19 @@ jobs:
         run: |
           set -euo pipefail
           docker manifest inspect "$IMAGE" > "$RUNNER_TEMP/qwen-manifest.json"
+          printf 'IMAGE DE DAN VAO VAST: %s\n' "$IMAGE"
+          printf '::notice title=Docker da upload::%s\n' "$IMAGE"
           {
-            echo '### Image uploaded'
-            echo 'Image Path:Tag: `cutetrung/qwen128k:llama-b13101-iq3xxs`'
-            echo 'Vast: SSH launch mode; TCP 8888; container disk 64 GB.'
-            echo 'Paste vast-onstart.txt into the On-start Script field.'
-            echo 'Binary/model hashes and the actual Qwen4 tokenizer verified. GPU inference at 128K is not yet tested.'
+            echo '## Docker đã upload thành công'
+            echo
+            echo 'Dán nguyên dòng dưới vào **Image Path:Tag** trên Vast:'
+            echo
+            echo '```text'
+            printf '%s\n' "$IMAGE"
+            echo '```'
+            echo
+            echo 'Giữ launch mode SSH, cổng 8888 và On-start Script trong vast-onstart.txt.'
+            echo 'Đã kiểm tra file model, tokenizer và tham số khởi động. Chưa kiểm thử GPU với prompt đủ 128K.'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Remove the temporary Docker login

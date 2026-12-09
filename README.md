@@ -8,8 +8,12 @@
   đầu tiên; `alias` là tên model dùng trong agent.
 - **Tham số chạy:** [runtime.py](runtime.py), hàm `server_command()`: context,
   cổng, GPU, cache và batch. Đã bỏ ba cờ control vector/projection người dùng thêm.
-- **Tên image:** [.github/workflows/docker-hub.yml](.github/workflows/docker-hub.yml),
-  dòng `IMAGE:`. Khi đổi sang model khác, nên đặt một tag mới cho dễ phân biệt.
+- **Tên image:** workflow tự tạo `cutetrung/qwen128k:vN`, với `N` là số lượt build
+  của GitHub. Chạy lại cùng lượt tạo `vN-r2`, `vN-r3`... để không ghi đè bản trước.
+  Không cần sửa tag bằng tay. Sau khi push và kiểm tra thành công, log in
+  `IMAGE DE DAN VAO VAST: ...`; tab **Summary** có ô chứa nguyên dòng để copy.
+  Repository đích nằm ở `IMAGE_REPOSITORY` trong
+  [.github/workflows/docker-hub.yml](.github/workflows/docker-hub.yml).
 - **Khởi động:** vẫn `/usr/local/bin/start-qwen`; không cần nhớ thêm lệnh chạy model.
 
 Dockerfile bắt đầu từ CUDA runtime, tải bộ chạy có sẵn rồi gọi
@@ -22,6 +26,13 @@ shard phải liệt kê đủ và giữ đúng tên shard. Kiểm tra lại các
 `runtime.py`: cấu hình 128K và tensor n-gram hiện tại được chọn cho Qwen đang dùng,
 không bảo đảm phù hợp mọi model. Bản llama.cpp b13101 cũng phải hỗ trợ model mới.
 SHA256 và dung lượng lấy từ thông tin file thực trên Hugging Face, không tự đoán.
+
+Quy ước tên: `alias` là tên tự chọn cho agent; `model_file` phải trùng chính xác
+một `filename`. Với model chia shard, giữ cùng tiền tố và dạng
+`TEN-00001-of-00002.gguf`, `TEN-00002-of-00002.gguf`; chọn shard đầu làm
+`model_file`. N-gram của Qwen có tên khác trên Hugging Face nhưng được lưu thành
+shard `00002` để llama.cpp tự tìm đúng phần còn lại. Chỉ đổi tên file không thay
+đổi kiểu lượng tử hóa hay nội dung model.
 
 **Cập nhật source này chưa tự thay đổi image đã phát hành.** Sau khi sửa config,
 chạy Actions → Build Qwen 128K and push to Docker Hub → Run workflow, chờ push
@@ -50,7 +61,7 @@ Script kiểm tra SHA256, tokenizer thật và CUDA0 trước khi thay bộ ch�
 
 ## Image cho lần thuê sau
 
-Đã phát hành: `cutetrung/qwen128k:llama-b13101-iq3xxs`.
+Bản đã phát hành trước cơ chế tự tăng version: `cutetrung/qwen128k:llama-b13101-iq3xxs`.
 [Build và push thành công](https://github.com/btbaotrung90/qwen128k-docker/actions/runs/48355474568).
 [Docker Hub](https://hub.docker.com/r/cutetrung/qwen128k/tags): Public, linux/amd64, khoảng 29,16 GB.
 Digest đã đối chiếu với log push: `sha256:7c8946cbbab09da95b27c2dd07758bb21a0c6a261dd38b6551c39c1262fe5886`.
