@@ -1,0 +1,2 @@
+mkdir -p /var/log/qwen
+nohup /usr/local/bin/start-qwen >> /var/log/qwen/server.log 2>&1 < /dev/null &

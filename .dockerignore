@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!runtime.py
+!start-qwen
+!SOURCES.txt
+!licenses/
+!licenses/**

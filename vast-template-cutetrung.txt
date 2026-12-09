@@ -1,0 +1,38 @@
+CAU HINH DU KIEN - CHI DUNG SAU KHI BUILD VA PUSH THANH CONG.
+Hien chua co image duoc xac nhan ton tai tai duong dan ben duoi.
+
+Template Name:
+Qwen 128K - cutetrung
+
+Image Path:Tag:
+cutetrung/qwen128k:prism-b12335-iq3xxs
+
+Launch Mode:
+Interactive shell server, SSH
+
+Ports:
+8888 TCP
+
+On-start Script:
+mkdir -p /var/log/qwen
+nohup /usr/local/bin/start-qwen >> /var/log/qwen/server.log 2>&1 < /dev/null &
+
+Extra Filters:
+verified=true num_gpus=1
+
+Container disk size:
+64 GB
+
+Template visibility:
+Private
+
+Docker Repository Authentication:
+De trong neu da tao repository Docker Hub Public.
+
+Trong Search:
+- Min CUDA Version: 12.8
+- Per GPU RAM: >=24 GB
+- CPU RAM: >=64 GB
+- $TB(Download): toi da 0 neu tim duoc host
+- $TB(Upload): toi da 0 neu tim duoc host
+- Xem lai phi Internet va disk truoc khi bam Rent.

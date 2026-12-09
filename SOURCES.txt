@@ -1,0 +1,20 @@
+Engine: PrismML-Eng/llama.cpp, release prism-b12335-2a9effa (MIT).
+https://github.com/PrismML-Eng/llama.cpp/releases/tag/prism-b12335-2a9effa
+https://github.com/PrismML-Eng/llama.cpp/blob/prism-b12335-2a9effa/LICENSE
+
+Model files: alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF.
+Pinned revision: 59f77ab10d7e4ff89294806b0c9d2ca3ab705487.
+https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF
+Upstream base model: Qwen/Qwen4-35B-A3B (Apache-2.0).
+Quantization: ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF (Apache-2.0).
+Both GGUF byte streams are unchanged. Only the second-shard symlink is added.
+The author's projection-mode control vector is NOT applied by this image.
+This image therefore does not claim equivalent "Uncensored" behavior.
+
+Base image: NVIDIA CUDA 12.8.1 runtime, Ubuntu 24.04, linux/amd64.
+NVIDIA CUDA and Ubuntu package licenses also apply.
+https://hub.docker.com/r/nvidia/cuda
+
+At package creation: launcher unit tests and syntax checks only.
+A successful Docker build verifies the two model SHA256 hashes and file presence.
+GPU/full-context inference validation must be performed separately.
