@@ -1,18 +1,17 @@
-SUPERSEDED: the original Prism engine below cannot read tokenizer qwen4.
-Replacement b13101 build/push pending verification.
-
-Build and upload verified: 2026-12-09 22:23:20 Asia/Saigon (UTC+07:00)
-Image: cutetrung/qwen128k:prism-b12335-iq3xxs
+Replacement engine build and upload verified: 2026-12-10 Asia/Saigon
+Image: cutetrung/qwen128k:llama-b13101-iq3xxs
 Visibility: Public
 Platform: linux/amd64
-Digest: sha256:eefc8cfbcfa9ee21cd86ab9866c7371128d78bd627780f9a48049da21b757ad6
-Docker Hub reported image size: 28927413779 bytes (~28.93 GB)
-Source commit: ef54035c9de17b3effb157582912902b30dc6fb1
-Run: https://github.com/btbaotrung90/qwen128k-docker/actions/runs/48331706405
-Job: https://github.com/btbaotrung90/qwen128k-docker/actions/runs/48331706405/job/148401726645
+Digest: sha256:7c8946cbbab09da95b27c2dd07758bb21a0c6a261dd38b6551c39c1262fe5886
+Docker Hub reported size: 29158734885 bytes (~29.16 GB)
+Source commit: a866dfff2f95eee11da4ffebcebed604da60948e
+Run: https://github.com/btbaotrung90/qwen128k-docker/actions/runs/48355474568
 
-Passed: 4 launcher tests, binary/model SHA256 checks, image build,
-CPU-only baked-file verification, registry push and manifest verification.
-Anonymous Docker Hub API confirmed Public, active tag and matching digest.
-No Docker engine was installed on the user's PC.
-GPU inference, including a full 128K prompt, remains untested.
+Passed: 4 launcher tests, binary/model SHA256 checks, full-model vocabulary
+test in image build and in a separate container before publication, registry
+push and manifest verification. Anonymous Hub API digest matches push log.
+No Docker engine installed on the user PC; no CUDA/source compilation.
+
+User confirmed web access after applying engine hotfix and entering API key.
+Full model generation and a complete 128K prompt have not been independently verified.
+The old prism-b12335-iq3xxs tag is incompatible. Use the new llama-b13101-iq3xxs tag.

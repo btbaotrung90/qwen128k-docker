@@ -21,9 +21,10 @@ Script kiểm tra SHA256, tokenizer thật và CUDA0 trước khi thay bộ ch�
 
 ## Image cho lần thuê sau
 
-Tag đích: `cutetrung/qwen128k:llama-b13101-iq3xxs`.
-Chỉ dùng sau khi [workflow build và push](https://github.com/btbaotrung90/qwen128k-docker/actions/workflows/docker-hub.yml) thành công
-và tag xuất hiện trên [Docker Hub](https://hub.docker.com/r/cutetrung/qwen128k/tags).
+Đã phát hành: `cutetrung/qwen128k:llama-b13101-iq3xxs`.
+[Build và push thành công](https://github.com/btbaotrung90/qwen128k-docker/actions/runs/48355474568).
+[Docker Hub](https://hub.docker.com/r/cutetrung/qwen128k/tags): Public, linux/amd64, khoảng 29,16 GB.
+Digest đã đối chiếu với log push: `sha256:7c8946cbbab09da95b27c2dd07758bb21a0c6a261dd38b6551c39c1262fe5886`.
 
 Dockerfile tái sử dụng các lớp model đã có qua digest cố định, thay engine bằng
 binary có sẵn. Không biên dịch llama.cpp/CUDA. Workflow chạy trên GitHub Actions;
@@ -38,6 +39,10 @@ Máy thuê mới vẫn cần tải image khoảng 29 GB nếu chưa có cache; p
 Khi container khởi động, phần mềm và model đã có sẵn.
 API key được tạo riêng ở `/var/lib/qwen/api.key`, không đóng vào image.
 Log: `/var/log/qwen/server.log`.
+
+Web báo `Server Connection Error / Access denied`: trong Bitvise chạy
+`cat /var/lib/qwen/api.key`, rồi trên web chọn **Enter API Key**, dán khóa và
+chọn **Save & Retry**. Dùng cùng khóa khi cấu hình agent; không gửi khóa vào chat.
 
 ## Phạm vi kiểm tra
 

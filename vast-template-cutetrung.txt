@@ -1,5 +1,5 @@
-BAN SUA ENGINE b13101 - CHI DUNG SAU KHI WORKFLOW PUSH THANH CONG.
-Image linux/amd64. Kiem tra tag tren Docker Hub truoc khi thue. Chua kiem thu GPU 128K.
+DA UPLOAD VA XAC MINH BAN SUA b13101 - 10/12/2026.
+Da xac minh image Public, linux/amd64 va tokenizer qwen4. Chua kiem thu prompt du 128K tren GPU.
 Image tai ve khoang 29 GB neu host chua co cache.
 
 Template Name:
