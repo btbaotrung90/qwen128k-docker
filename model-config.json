@@ -1,7 +1,7 @@
 {
   "alias": "qwen4-35b-a3b",
   "files": [
-    "https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF/resolve/59f77ab10d7e4ff89294806b0c9d2ca3ab705487/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
-    "https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF/resolve/59f77ab10d7e4ff89294806b0c9d2ca3ab705487/ngram/Qwen4-35B-A3B-ngram-IQ4_NL.gguf"
+    "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF/resolve/main/Qwen4-35B-A3B-Uncensored-AD-IQ3_S-00001-of-00002.gguf",
+    "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF/resolve/main/Qwen4-35B-A3B-Uncensored-AD-IQ3_S-00002-of-00002.gguf"
   ]
 }
