@@ -1,5 +1,12 @@
 # Qwen 128K cho Vast.ai
 
+> **Lỗi tương thích đã xác nhận ngày 09/12/2026:** image `prism-b12335-iq3xxs`
+> chứa engine Prism không nhận tokenizer `qwen4`; không dùng tag này để thuê máy mới.
+> Instance đã có model: dùng `fix-qwen4-engine.sh` để kiểm tra và thay riêng engine
+> bằng llama.cpp chính thức `b13101` CUDA 12.8, giữ nguyên GGUF và API key.
+> Đã tái hiện lỗi tokenizer bằng binary cũ và kiểm tra binary mới đọc được cùng
+> vocabulary. Chưa xác nhận inference 128K trên GPU sau bản sửa.
+
 Đóng gói llama.cpp bản PrismML có sẵn, CUDA runtime và hai file GGUF vào Docker.
 Chạy build trên GitHub Actions; máy cá nhân không cần cài Docker.
 
