@@ -41,7 +41,7 @@ API key: gia tri lay bang lenh cat ben tren.
 IP va cong public xem o IP/Port Info cua Vast. Cho server san sang moi ket noi.
 
 DA KIEM TRA: SHA256 binary + 2 file model, tokenizer that, launcher va push Docker Hub.
-CHUA KIEM TRA: inference 128K tren GPU thuc. Cau hinh 131072 token, 1 slot.
+CHUA KIEM TRA: inference 256K tren GPU thuc. Cau hinh hien tai 262144 token, 1 slot.
 Engine ggml-org llama.cpp b13101; khong dung Strata hay projection control vector cua Strata.
 
 Docker Hub: https://hub.docker.com/r/cutetrung/qwen128k/tags

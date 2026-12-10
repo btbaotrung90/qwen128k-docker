@@ -33,4 +33,4 @@ Cho sua model: model-config.json. Cho sua tham so chay: runtime.py.
 download_model.py duoc Dockerfile goi khi build, khong chay luc bat instance.
 
 Vast van phai tai image khi may thue chua co cache. Chon host phi mang 0 $/TB.
-128K/GPU inference van can kiem tra tren instance that sau khi image da san sang.
+256K/GPU inference van can kiem tra tren instance that sau khi image da san sang.

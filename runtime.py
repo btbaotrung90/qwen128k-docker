@@ -45,8 +45,8 @@ def ensure_api_key(state):
 def server_command(model_dir, key):
     return [
         SERVER, '--model', (model_dir/MODEL_FILE).as_posix(),
-        '--alias', MODEL_CONFIG['alias'], '--ctx-size', '131072', '--parallel', '1',
-        '--n-gpu-layers', 'auto', '--fit', 'on', '--fit-ctx', '131072',
+        '--alias', MODEL_CONFIG['alias'], '--ctx-size', '262144', '--parallel', '1',
+        '--n-gpu-layers', 'auto', '--fit', 'on', '--fit-ctx', '262144',
         '--fit-target', '1024', '--flash-attn', 'on',
         '--cache-type-k', 'q8_0', '--cache-type-v', 'q8_0',
         '--override-tensor', r'^per_layer_token_embd\.weight$=CPU',
@@ -84,7 +84,7 @@ def main():
         if devices.returncode or 'CUDA0' not in listing:
             raise RuntimeError('Container chua nhan CUDA GPU; kiem tra GPU/driver tren Vast.')
         key = ensure_api_key(state)
-        print('Dang nap Qwen 128K, 1 slot, cong container 8888.', flush=True)
+        print('Dang nap Qwen 256K, 1 slot, cong container 8888.', flush=True)
         print(f'Xem API key trong SSH: cat {key}', flush=True)
         print('Cho log bao server san sang truoc khi ket noi agent.', flush=True)
         os.execv(SERVER, server_command(model_dir, key))

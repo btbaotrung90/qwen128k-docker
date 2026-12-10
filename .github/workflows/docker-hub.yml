@@ -119,7 +119,7 @@ jobs:
             echo '```'
             echo
             echo 'Giữ launch mode SSH, cổng 8888 và On-start Script trong vast-onstart.txt.'
-            echo 'Đã kiểm tra file model, tokenizer và tham số khởi động. Chưa kiểm thử GPU với prompt đủ 128K.'
+            echo 'Đã kiểm tra file model, tokenizer và tham số khởi động. Chưa kiểm thử GPU với prompt đủ 256K.'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Remove the temporary Docker login

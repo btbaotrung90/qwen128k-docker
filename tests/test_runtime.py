@@ -44,10 +44,10 @@ class RuntimeTests(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     self.runtime.validate_models(root)
 
-    def test_preserves_128k_one_slot_api_key_and_cpu_ngram(self):
+    def test_preserves_256k_one_slot_api_key_and_cpu_ngram(self):
         args = self.runtime.server_command(Path('/models'), Path('/state/api.key'))
-        for flag, value in [('--ctx-size', '131072'), ('--parallel', '1'),
-                            ('--fit-ctx', '131072'), ('--port', '8888'),
+        for flag, value in [('--ctx-size', '262144'), ('--parallel', '1'),
+                            ('--fit-ctx', '262144'), ('--port', '8888'),
                             ('--cache-type-k', 'q8_0'), ('--cache-type-v', 'q8_0'),
                             ('--api-key-file', '/state/api.key')]:
             self.assertEqual(args[args.index(flag)+1], value)

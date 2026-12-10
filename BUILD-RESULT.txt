@@ -1,4 +1,6 @@
-SOURCE UPDATE: model-config.json now needs only alias and ordered HF download links.
+SOURCE UPDATE: runtime.py now requests 262144 tokens (256K) for both ctx-size and fit-ctx.
+This source change does not update existing containers or previously published images.
+model-config.json needs only alias and ordered HF download links.
 Build automatically resolves sizes/SHA256 and filenames, including the Qwen n-gram shard.
 The workflow now assigns vN/vN-rM tags and reports the uploaded tag in log/Summary.
 This configuration refactor has local tests, but has NOT been rebuilt/pushed yet.

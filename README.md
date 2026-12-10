@@ -1,4 +1,10 @@
-# Qwen 128K cho Vast.ai
+# Qwen cho Vast.ai — cấu hình hiện tại 256K
+
+`runtime.py` hiện đặt `--ctx-size 262144` và `--fit-ctx 262144` cho một slot.
+Tên repo, launcher và workflow giữ nguyên. Đổi source không tự cập nhật container
+đang chạy; cần cập nhật runtime và khởi động lại, hoặc build image mới.
+Riêng model `ybx/qwen4-35b-a3b` trong Codex dùng context 262144 và ngưỡng tự
+tóm tắt 220000 token. Cần nạp lại cấu hình Codex và mở chat mới sau khi đổi.
 
 ## Chỗ chỉnh model trong repo này
 
@@ -25,7 +31,7 @@ Muốn đổi model: sửa `alias` và các link trong `files`. Dùng link tải
 `https://huggingface.co/.../resolve/.../ten-model.gguf`. Model một file chỉ cần
 một link. Model nhiều shard: liệt kê đủ link theo thứ tự 00001, 00002...;
 link đầu là model chính. Kiểm tra lại các tham số trong
-`runtime.py`: cấu hình 128K và tensor n-gram hiện tại được chọn cho Qwen đang dùng,
+`runtime.py`: cấu hình 256K và tensor n-gram hiện tại được chọn cho Qwen đang dùng,
 không bảo đảm phù hợp mọi model. Bản llama.cpp b13101 cũng phải hỗ trợ model mới.
 Tên file tự lấy từ link. Riêng model Qwen hiện tại, đặt link model trước, link
 n-gram sau: script tự lưu n-gram thành tên shard `00002` để llama.cpp tìm được.
@@ -39,7 +45,7 @@ Hướng dẫn ngắn: [MODEL-CONFIG.txt](MODEL-CONFIG.txt).
 
 > Tag cũ `prism-b12335-iq3xxs` lỗi `unknown pre-tokenizer type: qwen4`.
 > Không dùng tag cũ để thuê máy mới. Bản sửa dùng llama.cpp chính thức `b13101`.
-> Chưa xác nhận inference 128K trên GPU thực; kiểm tra tokenizer không thay thế
+> Chưa xác nhận inference 256K trên GPU thực; kiểm tra tokenizer không thay thế
 > kiểm tra nạp model và sinh câu trả lời trên máy thuê.
 
 ## Sửa instance đã có model
@@ -89,8 +95,8 @@ vocabulary. Build kiểm tra SHA256 binary, các GGUF được khai báo và tok
 của model đầy đủ trước khi push. Bản cấu hình mới có kiểm thử tải thật qua aria2
 với file mẫu, kiểm tra SHA256 và bộ phân tích tham số của binary llama-server.
 
-Cấu hình yêu cầu 131072 token, một slot, KV q8_0 và bảng n-gram trên CPU.
-**GPU inference và khả năng chạy đủ 128K vẫn cần kiểm tra trên máy thuê.**
+Cấu hình yêu cầu 262144 token, một slot, KV q8_0 và bảng n-gram trên CPU.
+**GPU inference và khả năng chạy đủ 256K vẫn cần kiểm tra trên máy thuê.**
 Không áp dụng projection control vector riêng của Strata; không khẳng định hành vi
 “Uncensored” tương đương engine của tác giả model.
 

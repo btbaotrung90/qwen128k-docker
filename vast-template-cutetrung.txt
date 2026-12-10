@@ -1,6 +1,6 @@
 Workflow moi tu tang tag vN, re-run tao vN-r2. Copy tag sau khi build/push thanh cong.
 Model Qwen mac dinh co image khoang 29 GB neu host chua co cache.
-Chua kiem thu prompt du 128K tren GPU.
+Runtime hien tai yeu cau 256K (262144 token). Chua kiem thu prompt du 256K tren GPU.
 
 Template Name:
 Qwen 128K - cutetrung

@@ -21,7 +21,8 @@ Config da dien san hai link Qwen; giu model nay thi khong can sua gi.
 2. DOI THAM SO CHAY
 Mo runtime.py, tim ham server_command().
 Context, port, batch, cache, GPU nam o day. Da xoa ba dong control vector/projection.
-Khi doi model, phai kiem tra tham so 128K va override tensor co phu hop model moi.
+Hien tai ctx-size va fit-ctx deu la 262144 (256K), mot slot.
+Khi doi model, phai kiem tra tham so 256K va override tensor co phu hop model moi.
 
 3. BUILD IMAGE SAU KHI LUU CONFIG
 Actions -> Build Qwen 128K and push to Docker Hub -> Run workflow -> main -> Run workflow.
