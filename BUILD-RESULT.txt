@@ -1,4 +1,13 @@
-256K publication preparation - 2026-12-11 Asia/Saigon
+256K Docker build and publication verified - 2026-12-11 Asia/Saigon
+
+Image: cutetrung/qwen128k:v5
+Digest: sha256:828e6e5e4d657a434ee3bbb55d1239f27802867c045429f89204126e49f28f87
+Visibility: Public
+Platform: linux/amd64
+Docker Hub size: 32563851732 bytes (32.56 GB)
+Build source commit: 89eb466eec5cb1ccf5ea4610f23e0a2f779d08ef
+Run: https://github.com/btbaotrung90/qwen128k-docker/actions/runs/48713244389
+Published runtime.py SHA256: e907813eb8a8fef9737446a6b65b15a16c8190e4405b6a00273aca072fa34839
 
 Runtime: ctx-size=262144, fit-ctx=262144, parallel=1, port=8888.
 GPU layers: auto; fit: on; fit target: 1024 MiB.
@@ -7,9 +16,12 @@ Only per_layer_token_embd.weight is explicitly placed on CPU.
 Model: AtomicChat Qwen4-35B-A3B-Uncensored-AD-IQ3_S (two GGUF shards).
 Engine: ggml-org llama.cpp b13101, prebuilt CUDA 12.8.
 
-User confirmed this 256K configuration runs on RTX 3090 24 GB; reported
-GPU memory use was 21798 MiB. A full-length 256K prompt is not independently tested.
+Passed: 19 tests, binary/model integrity checks, full-model tokenizer probe,
+launcher argument probe, Docker push and manifest verification.
+The public registry digest matches the build log. runtime.py was read back
+from the published image and matches the verified source byte for byte.
 
-Build/push is pending. This file will record the verified image tag and digest
-after the workflow completes. Do not use an older tag as proof of this build.
-The workflow also prints IMAGE DE DAN VAO VAST in its log and Summary.
+User confirmed this 256K configuration runs on RTX 3090 24 GB; reported
+GPU memory use was 21798 MiB. A full-length 256K prompt was not independently tested.
+No Docker/CUDA installation or full model download was performed on the user PC.
+This publication does not restart an existing VPS or alter Codex settings.

@@ -2,11 +2,12 @@ CHO DOI MODEL: model-config.json. CHO DOI THAM SO CHAY: runtime.py.
 Source moi can Run workflow de build/push; sua GitHub khong tu doi image.
 Xem MODEL-CONFIG.txt de biet tung truong config.
 
-DA UPLOAD VA XAC MINH BAN SUA b13101 - 10/12/2026 (IMAGE DA PHAT HANH TRUOC DO)
+DA BUILD, UPLOAD VA XAC MINH BAN 256K - 11/12/2026
 Khong can cai Docker tren PC, upload script hay build lai.
 
 DIEN TEMPLATE VAST
-Image Path:Tag: copy nguyen dong image o Summary cua luot build moi da thanh cong.
+Image Path:Tag: cutetrung/qwen128k:v5
+Voi lan build tiep theo: copy nguyen dong image o Summary cua luot da thanh cong.
 Workflow tu tao cutetrung/qwen128k:vN; re-run tao vN-r2, vN-r3...
 Trong log tim dong: IMAGE DE DAN VAO VAST: ...
 Launch Mode: Interactive shell server, SSH
@@ -21,7 +22,7 @@ nohup /usr/local/bin/start-qwen >> /var/log/qwen/server.log 2>&1 < /dev/null &
 CHON MAY
 GPU: RTX 3090/4090 24 GB; CPU RAM: >=64 GB; Min CUDA Version: >=12.8.
 Trong Search, dat MUC TOI DA cua $TB(Download) va $TB(Upload) = 0 neu co host.
-May moi van tai khoang 29 GB image neu chua co cache. Phi mang tuy host.
+May moi van tai khoang 32.56 GB image neu chua co cache. Phi mang tuy host.
 Phan mem va model da co san; khi container bat khong cai goi hay tai model nua.
 
 SAU KHI MAY BAT, MO CMD TRONG BITVISE
@@ -46,4 +47,4 @@ Chua kiem thu doc lap voi lich su day du 256K token.
 Engine ggml-org llama.cpp b13101; khong dung Strata hay projection control vector cua Strata.
 
 Docker Hub: https://hub.docker.com/r/cutetrung/qwen128k/tags
-Build: https://github.com/btbaotrung90/qwen128k-docker/actions/runs/48355474568
+Build: https://github.com/btbaotrung90/qwen128k-docker/actions/runs/48713244389

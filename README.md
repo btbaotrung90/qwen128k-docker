@@ -64,7 +64,11 @@ Script kiểm tra SHA256, tokenizer thật và CUDA0 trước khi thay bộ ch�
 
 ## Image cho lần thuê sau
 
-Tag mới được ghi ở **Summary** của [workflow thành công](https://github.com/btbaotrung90/qwen128k-docker/actions/workflows/docker-hub.yml)
+Image 256K đã xác minh: **`cutetrung/qwen128k:v5`**.
+[Build và upload thành công](https://github.com/btbaotrung90/qwen128k-docker/actions/runs/48713244389).
+Image có sẵn model AtomicChat IQ3_S và bộ chạy; tổng dung lượng nén khoảng 32,56 GB.
+
+Tag của các lần build tiếp theo được ghi ở **Summary** của [workflow thành công](https://github.com/btbaotrung90/qwen128k-docker/actions/workflows/docker-hub.yml)
 và trong [BUILD-RESULT.txt](BUILD-RESULT.txt) sau khi xác minh upload.
 [Docker Hub](https://hub.docker.com/r/cutetrung/qwen128k/tags): Public, linux/amd64.
 
@@ -77,7 +81,7 @@ không cần cài Docker trên PC. Không lưu model vào GitHub Artifacts hoặ
 - On-start Script: nội dung `vast-onstart.txt`.
 - Cấu hình template: `vast-template-cutetrung.txt`.
 
-Máy thuê mới vẫn cần tải image khoảng 29 GB nếu chưa có cache; phí mạng tùy host.
+Máy thuê mới vẫn cần tải image khoảng 32,56 GB nếu chưa có cache; phí mạng tùy host.
 Khi container khởi động, phần mềm và model đã có sẵn.
 API key được tạo riêng ở `/var/lib/qwen/api.key`, không đóng vào image.
 Log: `/var/log/qwen/server.log`.
