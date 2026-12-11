@@ -1,4 +1,4 @@
-name: Build Qwen 128K and push to Docker Hub
+name: Build Qwen 256K and push to Docker Hub
 
 on:
   workflow_dispatch:

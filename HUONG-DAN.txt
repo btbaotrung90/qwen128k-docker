@@ -40,8 +40,9 @@ Base URL: http://IP_PUBLIC:CONG_PUBLIC_CUA_8888/v1
 API key: gia tri lay bang lenh cat ben tren.
 IP va cong public xem o IP/Port Info cua Vast. Cho server san sang moi ket noi.
 
-DA KIEM TRA: SHA256 binary + 2 file model, tokenizer that, launcher va push Docker Hub.
-CHUA KIEM TRA: inference 256K tren GPU thuc. Cau hinh hien tai 262144 token, 1 slot.
+Workflow kiem tra SHA256 binary + model, tokenizer, launcher, push va manifest.
+Nguoi dung da xac nhan cau hinh 262144 token, 1 slot chay on tren RTX 3090 24 GB.
+Chua kiem thu doc lap voi lich su day du 256K token.
 Engine ggml-org llama.cpp b13101; khong dung Strata hay projection control vector cua Strata.
 
 Docker Hub: https://hub.docker.com/r/cutetrung/qwen128k/tags

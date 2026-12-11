@@ -1,10 +1,10 @@
 # Qwen cho Vast.ai — cấu hình hiện tại 256K
 
 `runtime.py` hiện đặt `--ctx-size 262144` và `--fit-ctx 262144` cho một slot.
-Tên repo, launcher và workflow giữ nguyên. Đổi source không tự cập nhật container
+Tên repo và launcher giữ nguyên. Đổi source không tự cập nhật container
 đang chạy; cần cập nhật runtime và khởi động lại, hoặc build image mới.
-Riêng model `ybx/qwen4-35b-a3b` trong Codex dùng context 262144 và ngưỡng tự
-tóm tắt 220000 token. Cần nạp lại cấu hình Codex và mở chat mới sau khi đổi.
+Cấu hình Codex đề xuất riêng cho `ybx/qwen4-35b-a3b`: context 262144 và ngưỡng tự
+tóm tắt 220000 token. Đây là cài đặt phía client; Docker không tự thay đổi Codex.
 
 ## Chỗ chỉnh model trong repo này
 
@@ -38,15 +38,15 @@ n-gram sau: script tự lưu n-gram thành tên shard `00002` để llama.cpp t�
 Cấu hình hiện tại đã điền sẵn đủ hai link; giữ model này thì không cần sửa gì.
 
 **Cập nhật source này chưa tự thay đổi image đã phát hành.** Sau khi sửa config,
-chạy Actions → Build Qwen 128K and push to Docker Hub → Run workflow, chờ push
+chạy Actions → Build Qwen 256K and push to Docker Hub → Run workflow, chờ push
 thành công rồi mới dùng image đó cho lần thuê sau.
 
 Hướng dẫn ngắn: [MODEL-CONFIG.txt](MODEL-CONFIG.txt).
 
 > Tag cũ `prism-b12335-iq3xxs` lỗi `unknown pre-tokenizer type: qwen4`.
 > Không dùng tag cũ để thuê máy mới. Bản sửa dùng llama.cpp chính thức `b13101`.
-> Chưa xác nhận inference 256K trên GPU thực; kiểm tra tokenizer không thay thế
-> kiểm tra nạp model và sinh câu trả lời trên máy thuê.
+> Người dùng đã xác nhận cấu hình 256K chạy ổn trên RTX 3090 24 GB, sử dụng
+> 21798 MiB VRAM. Đây chưa phải phép đo với lịch sử đầy đủ 262144 token.
 
 ## Sửa instance đã có model
 
@@ -64,13 +64,11 @@ Script kiểm tra SHA256, tokenizer thật và CUDA0 trước khi thay bộ ch�
 
 ## Image cho lần thuê sau
 
-Bản đã phát hành trước cơ chế tự tăng version: `cutetrung/qwen128k:llama-b13101-iq3xxs`.
-[Build và push thành công](https://github.com/btbaotrung90/qwen128k-docker/actions/runs/48355474568).
-[Docker Hub](https://hub.docker.com/r/cutetrung/qwen128k/tags): Public, linux/amd64, khoảng 29,16 GB.
-Digest đã đối chiếu với log push: `sha256:7c8946cbbab09da95b27c2dd07758bb21a0c6a261dd38b6551c39c1262fe5886`.
+Tag mới được ghi ở **Summary** của [workflow thành công](https://github.com/btbaotrung90/qwen128k-docker/actions/workflows/docker-hub.yml)
+và trong [BUILD-RESULT.txt](BUILD-RESULT.txt) sau khi xác minh upload.
+[Docker Hub](https://hub.docker.com/r/cutetrung/qwen128k/tags): Public, linux/amd64.
 
-Image đã phát hành ở trên dùng các lớp model cũ. Dockerfile hiện tại đã đổi sang
-nguồn tải rõ ràng trong `model-config.json`, vẫn dùng binary có sẵn và không
+Dockerfile tải model theo `model-config.json`, dùng binary có sẵn và không
 biên dịch llama.cpp/CUDA. Workflow chạy trên GitHub Actions;
 không cần cài Docker trên PC. Không lưu model vào GitHub Artifacts hoặc Actions cache.
 
@@ -96,7 +94,9 @@ của model đầy đủ trước khi push. Bản cấu hình mới có kiểm t
 với file mẫu, kiểm tra SHA256 và bộ phân tích tham số của binary llama-server.
 
 Cấu hình yêu cầu 262144 token, một slot, KV q8_0 và bảng n-gram trên CPU.
-**GPU inference và khả năng chạy đủ 256K vẫn cần kiểm tra trên máy thuê.**
+GPU layers tự fit theo VRAM, batch/ubatch 512/128; không ép expert MoE sang CPU.
+Người dùng đã xác nhận cấu hình này hoạt động trên RTX 3090 24 GB.
+**Hiệu năng với lịch sử đầy đủ 256K chưa được kiểm thử độc lập.**
 Không áp dụng projection control vector riêng của Strata; không khẳng định hành vi
 “Uncensored” tương đương engine của tác giả model.
 

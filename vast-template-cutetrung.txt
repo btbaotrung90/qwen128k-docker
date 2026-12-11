@@ -3,7 +3,7 @@ Model Qwen mac dinh co image khoang 29 GB neu host chua co cache.
 Runtime hien tai yeu cau 256K (262144 token). Chua kiem thu prompt du 256K tren GPU.
 
 Template Name:
-Qwen 128K - cutetrung
+Qwen 256K - cutetrung
 
 Image Path:Tag:
 COPY DONG IMAGE TU SUMMARY CUA LUOT BUILD THANH CONG.

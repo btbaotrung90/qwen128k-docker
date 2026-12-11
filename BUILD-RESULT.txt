@@ -1,25 +1,15 @@
-SOURCE UPDATE: runtime.py now requests 262144 tokens (256K) for both ctx-size and fit-ctx.
-This source change does not update existing containers or previously published images.
-model-config.json needs only alias and ordered HF download links.
-Build automatically resolves sizes/SHA256 and filenames, including the Qwen n-gram shard.
-The workflow now assigns vN/vN-rM tags and reports the uploaded tag in log/Summary.
-This configuration refactor has local tests, but has NOT been rebuilt/pushed yet.
-The verified image below is the previously published build, not the new source.
+256K publication preparation - 2026-12-11 Asia/Saigon
 
-Replacement engine build and upload verified: 2026-12-10 Asia/Saigon
-Image: cutetrung/qwen128k:llama-b13101-iq3xxs
-Visibility: Public
-Platform: linux/amd64
-Digest: sha256:7c8946cbbab09da95b27c2dd07758bb21a0c6a261dd38b6551c39c1262fe5886
-Docker Hub reported size: 29158734885 bytes (~29.16 GB)
-Source commit: a866dfff2f95eee11da4ffebcebed604da60948e
-Run: https://github.com/btbaotrung90/qwen128k-docker/actions/runs/48355474568
+Runtime: ctx-size=262144, fit-ctx=262144, parallel=1, port=8888.
+GPU layers: auto; fit: on; fit target: 1024 MiB.
+K/V cache: q8_0; flash attention: on; batch/ubatch: 512/128.
+Only per_layer_token_embd.weight is explicitly placed on CPU.
+Model: AtomicChat Qwen4-35B-A3B-Uncensored-AD-IQ3_S (two GGUF shards).
+Engine: ggml-org llama.cpp b13101, prebuilt CUDA 12.8.
 
-Passed: 4 launcher tests, binary/model SHA256 checks, full-model vocabulary
-test in image build and in a separate container before publication, registry
-push and manifest verification. Anonymous Hub API digest matches push log.
-No Docker engine installed on the user PC; no CUDA/source compilation.
+User confirmed this 256K configuration runs on RTX 3090 24 GB; reported
+GPU memory use was 21798 MiB. A full-length 256K prompt is not independently tested.
 
-User confirmed web access after applying engine hotfix and entering API key.
-Full model generation and a complete 128K prompt have not been independently verified.
-The old prism-b12335-iq3xxs tag is incompatible. Use the new llama-b13101-iq3xxs tag.
+Build/push is pending. This file will record the verified image tag and digest
+after the workflow completes. Do not use an older tag as proof of this build.
+The workflow also prints IMAGE DE DAN VAO VAST in its log and Summary.

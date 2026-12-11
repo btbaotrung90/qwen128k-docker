@@ -16,7 +16,7 @@ Chi co image that sau khi workflow build va push thanh cong.
    Khong can quyen Delete. Khong dan token vao chat hoac file source.
 4. GitHub repository -> Settings -> Secrets and variables -> Actions:
    Tao repository secret ten DOCKERHUB_TOKEN, dan token vao o secret.
-5. Actions -> Build Qwen 128K and push to Docker Hub -> Run workflow.
+5. Actions -> Build Qwen 256K and push to Docker Hub -> Run workflow.
 6. Cho build va push xanh. Sau do dung vast-template-cutetrung.txt.
 
 Runner Ubuntu tieu chuan tren repository Public duoc GitHub mien phi.

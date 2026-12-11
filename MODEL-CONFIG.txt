@@ -25,14 +25,14 @@ Hien tai ctx-size va fit-ctx deu la 262144 (256K), mot slot.
 Khi doi model, phai kiem tra tham so 256K va override tensor co phu hop model moi.
 
 3. BUILD IMAGE SAU KHI LUU CONFIG
-Actions -> Build Qwen 128K and push to Docker Hub -> Run workflow -> main -> Run workflow.
+Actions -> Build Qwen 256K and push to Docker Hub -> Run workflow -> main -> Run workflow.
 Cho job xanh va tag xuat hien tren Docker Hub.
 Tag tu tang theo luot build: cutetrung/qwen128k:vN.
 Re-run cung luot se tao vN-r2, vN-r3...; luot build loi van chiem mot so N.
 Sau khi push va kiem tra thanh cong, copy dong IMAGE DE DAN VAO VAST trong log,
 hoac copy o Image Path:Tag tren tab Summary. Khong can sua tag bang tay.
 Chi doi IMAGE_REPOSITORY trong workflow neu muon doi ten repository Docker Hub.
-Ban source nay chua duoc build/push lai tai thoi diem cap nhat config.
+Xem BUILD-RESULT.txt va Summary cua workflow de lay tag da build/push thanh cong.
 
 4. CHAY TREN VAST
 Van dung template SSH, cong 8888 va On-start Script cu:
